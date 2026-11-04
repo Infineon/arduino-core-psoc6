@@ -1,0 +1,94 @@
+version: 1
+
+devices:
+
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 0F060E5A012D2400
+    features:
+      - pin-loop
+      - spi-loop
+      - pin
+      - pin-synch
+      - wifi
+
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 1E13045A012D2400
+    features:
+      - spi-controller
+      - uart-tx
+      - pin-synch
+      - wifi
+
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 1E0C075A012D2400
+    features:
+      - spi-peripheral
+      - uart-rx
+      - pin-synch
+      - wifi
+
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 0D0C055A012D2400
+    features:
+     - adc
+     - pin-loop
+     - pin
+     - pin-synch
+     - wifi
+
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 1F190C5A012D2400
+    features:
+      - wire-controller
+      - wire-loop
+      - wifi
+
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 0B170C5A012D2400
+    features:
+      - wire-peripheral
+      - wifi
+      
+  - name: infineon:psoc6:cy8ckit_062s2_ai
+    uid: 0B20115A012D2400 
+    features:
+      - onewire
+      - wifi
+
+  - name: infineon:psoc6:cy8cproto_063_ble
+    uid: 140908F801071400
+    features:
+      - onewire
+      - wire-loop
+
+  - name: infineon:psoc6:cy8cproto_063_ble
+    uid: 101219A4002A9400
+    features:
+      - pin-loop
+      - spi-loop
+      - pin
+      - pin-synch
+  
+  - name: infineon:psoc6:cy8cproto_063_ble 
+    uid: 1D10159902152400
+    features:
+      - wire-controller
+      - spi-controller
+      - uart-tx
+      - pin-synch
+
+  - name: infineon:psoc6:cy8cproto_063_ble
+    uid: 0D1A0A0002069400
+    features:
+      - spi-peripheral
+      - uart-rx
+      - wire-peripheral
+      - pin-synch
+  
+  - name: infineon:psoc6:cy8cproto_063_ble
+    uid: "1220059902152400"
+    features:
+      - pin-loop
+      - adc
+      - pin
+      - pin-synch

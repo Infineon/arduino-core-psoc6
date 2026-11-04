@@ -1,0 +1,155 @@
+version: 1
+
+suites:
+
+  - name: no-external-hardware
+    tests:
+      - random
+      - time
+
+  - name: pin-loop
+    tests:
+      - digitalio
+      - interrupts
+      - tone
+      - analogio/pwm
+    requires:
+      device:
+        - features:
+            - pin-loop
+
+  - name: adc
+    tests:
+      - analogio/adc
+    requires:
+      device:
+        - features:
+            - adc
+
+  - name: pulse
+    tests:
+      - role: pulse_out
+        test: pulse/pulse_out/pulse_out.ino
+      - role: pulse_in
+        test: pulse/pulse_in/pulse_in.ino
+    requires:
+      device:
+        - features:
+            - pin
+            - pin-synch
+
+  - name: wire-loop
+    tests:
+      - wire/loop
+    requires:
+      device:
+        - features:
+            - wire-loop
+  
+  - name: wire
+    tests:
+      - role: controller
+        test: wire/controller/controller.ino
+      - role: peripheral
+        test: wire/peripheral/peripheral.ino
+    requires:
+      device:
+        - role: controller
+          features:
+            - wire-controller
+        - role: peripheral
+          features:
+            - wire-peripheral
+
+  - name: uart
+    tests:
+      - role: rx
+        test: uart/rx/rx.ino
+      - role: tx
+        test: uart/tx/tx.ino
+    requires:
+      device:
+        - role: tx
+          features:
+            - uart-tx
+            - pin-synch
+        - role: rx
+          features:
+            - uart-rx
+            - pin-synch
+
+  - name: spi-loop
+    tests:
+      - spi/loop/loop.ino
+    requires:
+      device:
+        - features:
+            - spi-loop
+
+  - name: spi
+    tests:
+      - role: controller
+        test: spi/controller/controller.ino
+      - role: peripheral
+        test: spi/peripheral/peripheral.ino
+    requires:
+      device:
+        - role: peripheral
+          features:
+            - spi-peripheral
+            - pin-synch
+        - role: controller
+          features:
+            - spi-controller
+            - pin-synch
+
+  - name: onewire
+    tests:
+      - onewire
+    requires:
+      device:
+        - features:
+            - onewire
+
+  - name: wifi-ap-sta
+    tests:
+      - role: ap
+        test: wifi/ap/ap.ino
+      - role: sta
+        test: wifi/sta/sta.ino
+    requires:
+      device:
+        - features:
+            - wifi
+  
+  - name: wifi-server-client
+    tests:
+      - role: server
+        test: wifi/server/server.ino
+      - role: client
+        test: wifi/client/client.ino
+    requires:
+      device:
+        - features:
+            - wifi
+
+  - name: wifi-udp
+    tests:
+     - role: server
+       test: wifi/udp_server/udp_server.ino
+     - role: client
+       test: wifi/udp_client/udp_client.ino
+    requires:
+      device:
+        - features:
+            - wifi
+ 
+  # TODO: Needs secrets to be loaded.
+  # - name: wifi-extras
+  #   tests:
+  #     - wifi/extras
+  #     - wifi/exceptions
+  #   requires:
+  #     device:
+  #       - features:
+  #           - wifi
