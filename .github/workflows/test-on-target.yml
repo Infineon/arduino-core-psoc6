@@ -1,0 +1,31 @@
+name: Test on-target
+
+on:
+  push:
+    paths-ignore:
+      - 'docs/**'
+
+# packages: read is needed to pull the container image from GHCR
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  test-on-target:
+    uses: Infineon/arduino-ci-containers/.github/workflows/test-on-target.yml@v1.2.0
+    with:
+      runner-group: EPE_BLR
+      plan: tests/plan.yml
+      # Test the packaged core, as users install it, instead of the plain checkout
+      core-under-test: package
+      core-setup-script: bash ./tools/dev-setup.sh
+      ci-setup-script: |
+        git submodule update --init extras/arduino-core-tests
+        # The onewire test needs this library, which is not preinstalled in the container image
+        arduino-cli lib update-index
+        arduino-cli lib install OneWire
+    secrets: inherit
