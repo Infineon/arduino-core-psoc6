@@ -17,6 +17,7 @@ Welcome to the Arduino Core for Infineon's PSOC™ 6 microcontrollers.
    Introduction<self>
    installation-instructions
    hw-platforms
+   builtin-libraries
    arduino-deviations
 
 .. toctree::
