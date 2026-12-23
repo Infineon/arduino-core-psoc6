@@ -1,0 +1,25 @@
+name: Renovate
+
+# Opens a PR when a new arduino-ci-containers version is released, see .github/renovate.json
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      # RENOVATE_TOKEN: PAT or App token with contents, pull requests and workflows write access.
+      # GITHUB_TOKEN cannot update workflow files. The token owner is the commit author, whose
+      # email must not be a "noreply" one to pass the commit message check.
+      - uses: renovatebot/github-action@v48.0.4
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_ONBOARDING: "false"
+          RENOVATE_REQUIRE_CONFIG: required

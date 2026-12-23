@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [":gitSignOff"],
+  "enabledManagers": ["github-actions"],
+  "semanticCommits": "disabled",
+  "packageRules": [
+    {
+      "description": "Only track arduino-ci-containers. The version of its workflows also selects the container image.",
+      "matchPackageNames": ["!Infineon/arduino-ci-containers"],
+      "enabled": false
+    },
+    {
+      "description": "Commit subject format required by tools/verifygitlog.py",
+      "matchPackageNames": ["Infineon/arduino-ci-containers"],
+      "commitMessagePrefix": ".github/workflows:",
+      "commitMessageTopic": "arduino-ci-containers",
+      "commitMessageExtra": "to {{{newValue}}}."
+    }
+  ]
+}
