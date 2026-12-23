@@ -19,5 +19,9 @@ jobs:
       # Test the packaged core, as users install it, instead of the plain checkout
       core-under-test: package
       core-setup-script: bash ./tools/dev-setup.sh
-      ci-setup-script: git submodule update --init extras/arduino-core-tests
+      ci-setup-script: |
+        git submodule update --init extras/arduino-core-tests
+        # The onewire test needs this library, which is not preinstalled in the container image
+        arduino-cli lib update-index
+        arduino-cli lib install OneWire
     secrets: inherit
