@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   test-on-target:
-    uses: Infineon/arduino-ci-containers/.github/workflows/test-on-target.yml@v1.1.0
+    uses: Infineon/arduino-ci-containers/.github/workflows/test-on-target.yml@v1.1.1
     with:
       runner-group: EPE_BLR
       plan: tests/plan.yml
