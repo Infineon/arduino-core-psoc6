@@ -10,9 +10,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: '100'
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
     - name: Check commit message formatting
       run: source tools/ci.sh && ci_commit_formatting_run
