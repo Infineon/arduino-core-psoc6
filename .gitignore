@@ -39,4 +39,9 @@ cores/psoc6/api
 
 # Ignore Python bytecode and virtual environment
 .venv/
+venv/
+.envrc
 arduino-devops/
+
+# Test result directory
+tests/results/
